@@ -1,12 +1,12 @@
 Name:           mozilla-filesystem
 Version:        1.9
-Release:        28%{?dist}
+Release:        29%{?dist}
 Summary:        Mozilla filesytem layout
 License:        MPLv1.1
 
 %description
 This package provides some directories required by packages which use
-Mozilla technologies such as NPAPI plugins or toolkit extensions.
+Mozilla technologies such as native messaging extensions.
 
 %prep
 
@@ -24,6 +24,11 @@ mkdir -p $RPM_BUILD_ROOT/etc/skel/.mozilla/{plugins,extensions}
 /etc/skel/.mozilla
 
 %changelog
+* Mon Feb 28 2022 Jan Horak <jhorak@redhat.com> - 1.9-28
+- Removed NPAPI from the description, since is no longer supported in Mozilla
+  products
+  Resolves: rhbz#2041339
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.9-28
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
