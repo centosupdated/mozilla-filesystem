@@ -1,13 +1,13 @@
 Name:           mozilla-filesystem
 Version:        1.9
-Release:        18%{?dist}
+Release:        19%{?dist}
 Summary:        Mozilla filesytem layout
 Group:          Applications/Internet
 License:        MPLv1.1
 
 %description
 This package provides some directories required by packages which use
-Mozilla technologies such as NPAPI plugins or toolkit extensions.
+Mozilla technologies such as native messaging extensions.
 
 %prep
 
@@ -25,6 +25,10 @@ mkdir -p $RPM_BUILD_ROOT/etc/skel/.mozilla/{plugins,extensions}
 /etc/skel/.mozilla
 
 %changelog
+* Fri Jan 14 2022 Jan Horak <jhorak@redhat.com> - 1.9-19
+- Removed NPAPI from the description, since is no longer supported in Mozilla
+  products
+
 * Thu Feb 08 2018 Fedora Release Engineering <releng@fedoraproject.org> - 1.9-18
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
 
