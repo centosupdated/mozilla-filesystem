@@ -1,6 +1,6 @@
 Name:           mozilla-filesystem
 Version:        1.9
-Release:        29%{?dist}
+Release:        30%{?dist}
 Summary:        Mozilla filesytem layout
 License:        MPLv1.1
 
@@ -18,12 +18,15 @@ mkdir -p $RPM_BUILD_ROOT/%{_datadir}/mozilla/extensions
 mkdir -p $RPM_BUILD_ROOT/etc/skel/.mozilla/{plugins,extensions}
 
 %files
-%{_usr}/lib/mozilla
-%{_libdir}/mozilla
+/usr/lib*/mozilla
 %{_datadir}/mozilla
 /etc/skel/.mozilla
 
 %changelog
+* Tue Mar 29 2022 Jan Horak <jhorak@redhat.com> - 1.9-30
+- Use /usr prefix for the directories
+  Resolves: rhbz#2068486
+
 * Mon Feb 28 2022 Jan Horak <jhorak@redhat.com> - 1.9-28
 - Removed NPAPI from the description, since is no longer supported in Mozilla
   products
