@@ -25,6 +25,7 @@ mkdir -p $RPM_BUILD_ROOT/etc/skel/.mozilla/{plugins,extensions}
 %changelog
 * Tue Mar 29 2022 Jan Horak <jhorak@redhat.com> - 1.9-30
 - Use /usr prefix for the directories
+  Resolves: rhbz#2068486
 
 * Mon Feb 28 2022 Jan Horak <jhorak@redhat.com> - 1.9-28
 - Removed NPAPI from the description, since is no longer supported in Mozilla
